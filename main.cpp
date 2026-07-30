@@ -1,14 +1,29 @@
+#include <ctime>
 #include <iostream>
 #include <unordered_map>
 #include <vector>
 
+#define DEFAULT "\033[0m"
+#define BLUE "\033[1;34m"
+#define RED "\033[1;31m"
+#define GREEN "\033[1;32m"
+#define YELLOW "\033[1;33m"
+
+#include "gladiators/AndreevGladiator/DenisGladiator.h"
+#include "gladiators/Offcetone/Offcetone_Unit.h"
+#include "gladiators/Valera_SpaceMarine/SpaseMarine.h"
+#include "gladiators/lordHelm31/myGladiator.h"
+#include "gladiators/mGladiator63/mGladiator.h"
+#include "gladiators/pavel_krasovskiy_gladiator/gl3_paul.h"
+
 #include "gladiators/testGladiator1/testGladiator1.h"
 #include "gladiators/testGladiator2/testGladiator2.h"
 
-const int ROUNDS_AMOUNT = 5;
-const int DRAW_MAX = 10;
+const int ROUNDS_AMOUNT = 5000;
+const int DRAW_MAX = 100;
 
 int main(int argc, char *argv[]) {
+  srand(time(0));
   std::unordered_map<Choice, std::string> textChoice;
   textChoice[Choice::PAPER] = " PAPERS ";
   textChoice[Choice::ROCK] = "  ROCK  ";
@@ -16,11 +31,17 @@ int main(int argc, char *argv[]) {
 
   std::vector<BaseUnit *> gladiators;
 
-  gladiators.push_back(new Test1("Test1"));
-  gladiators.push_back(new Test2("Test2"));
-  // gladiators.push_back(new Test1("Test3"));
-  // gladiators.push_back(new Test2("Test4"));
-  // gladiators.push_back(new Test1("Test5"));
+  gladiators.push_back(new Gladiator("Pasha"));
+  gladiators.insert(gladiators.begin() + rand() % gladiators.size(),
+                    new VSG("Denistrong"));
+  gladiators.insert(gladiators.begin() + rand() % gladiators.size(),
+                    new AndreevDenis("AndreevDenis"));
+  gladiators.insert(gladiators.begin() + rand() % gladiators.size(),
+                    new SpaseMarine("Valera"));
+  gladiators.insert(gladiators.begin() + rand() % gladiators.size(),
+                    new Lord("Master"));
+  gladiators.insert(gladiators.begin() + rand() % gladiators.size(),
+                    new Offcetone("Fisb"));
 
   while (gladiators.size() > 1) {
     for (int i = 1; i < gladiators.size(); i += 2) {
@@ -31,14 +52,15 @@ int main(int argc, char *argv[]) {
       gladiators[i - 1]->StartBattle(ROUNDS_AMOUNT);
       gladiators[i]->StartBattle(ROUNDS_AMOUNT);
 
-      std::cout << "\033[1;34m";
+      std::cout << BLUE;
       std::cout << "!!! " << gladiators[i - 1]->GetName() << " VS "
                 << gladiators[i]->GetName() << " !!!\n";
-      std::cout << "\033[0m";
+      std::cout << DEFAULT;
       std::cin.get();
 
       while (firstWins < ROUNDS_AMOUNT && secondWins < ROUNDS_AMOUNT &&
              draws < DRAW_MAX) {
+
         Choice choiseFirst = gladiators[i - 1]->MakeChoice();
         Choice choiseSecond = gladiators[i]->MakeChoice();
         gladiators[i - 1]->SetResult(choiseSecond);
@@ -46,15 +68,13 @@ int main(int argc, char *argv[]) {
         if (choiseFirst == choiseSecond) {
           draws++;
 
-          std::cout << "\033[1;33m";
-          std::cout << textChoice[choiseFirst];
-          std::cout << "\033[0m";
-
+          std::cout << YELLOW << textChoice[choiseFirst];
+          std::cout << DEFAULT;
           std::cout << "\t - \t";
-
-          std::cout << "\033[1;33m";
+          std::cout << YELLOW;
           std::cout << textChoice[choiseSecond] << '\n';
-          std::cout << "\033[0m";
+          std::cout << DEFAULT;
+
         } else if (choiseFirst - choiseSecond == 1 ||
                    choiseFirst - choiseSecond == -2) {
           firstWins++;

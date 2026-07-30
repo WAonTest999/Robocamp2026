@@ -3,6 +3,8 @@ lib/BaseUnit.h
 README.md
 build/
 
+CMakeFiles/
+
 # Prerequisites
 *.d
 

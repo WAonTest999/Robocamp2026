@@ -7,7 +7,6 @@ Test1::Test1(std::string mName) {
   name_ = mName;
   win_phrase_ = mName + " WINS!!!!";
   lose_phrase_ = mName + " LOOSES!!!!";
-  currChoice = Choice(rand() % 3);
 }
 
 Choice Test1::MakeChoice() { return currChoice; };
@@ -41,9 +40,4 @@ void Test1::SetResult(Choice enemy_choice) {
   }
 }
 
-void Test1::StartBattle(int win_count) {
-  winAmmount = 0;
-  loseAmmount = 0;
-  winsNeed = 0;
-  currChoice = Choice::PAPER;
-}
+void Test1::StartBattle(int win_count) { currChoice = Choice::PAPER; }

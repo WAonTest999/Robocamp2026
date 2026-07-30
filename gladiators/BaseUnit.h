@@ -1,6 +1,9 @@
 // Robocamp 2026 - rock, paper, scissors
 #pragma once
 
+#ifndef BASE_UNIT_H
+#define BASE_UNIT_H
+
 #include <string>
 
 enum Choice : int { ROCK, PAPER, SCISSORS };
@@ -28,3 +31,5 @@ protected:
 
   std::string lose_phrase_;
 };
+
+#endif

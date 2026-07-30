@@ -3,9 +3,6 @@
 
 class Test2 : public BaseUnit {
 private:
-  int winAmmount;
-  int loseAmmount;
-  int winsNeed;
   Choice currChoice;
   int cycle;
   void chooseNext();
