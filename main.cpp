@@ -4,8 +4,10 @@
 
 #include "gladiators/testGladiator1/testGladiator1.h"
 #include "gladiators/testGladiator2/testGladiator2.h"
+#include "gladiators/AndreevGladiator/DenisGladiator.h"
+#include "gladiators/VolgushevGladiator/VolgushevIvan.h"
 
-const int ROUNDS_AMOUNT = 5;
+const int ROUNDS_AMOUNT = 1000;
 const int DRAW_MAX = 10;
 
 int main(int argc, char *argv[]) {
@@ -16,8 +18,8 @@ int main(int argc, char *argv[]) {
 
   std::vector<BaseUnit *> gladiators;
 
-  gladiators.push_back(new Test1("Test1"));
-  gladiators.push_back(new Test2("Test2"));
+  gladiators.push_back(new VolgushevIvan("Test1"));
+  gladiators.push_back(new AndreevDenis("AndreevDenis"));
   // gladiators.push_back(new Test1("Test3"));
   // gladiators.push_back(new Test2("Test4"));
   // gladiators.push_back(new Test1("Test5"));

@@ -6,11 +6,11 @@
         lose_phrase_ = "OH NOOOOOO!!!!!\n";
     }
 
-    void  AndreevDenis::NextTaktick(){tactick = (tactick + 1) % 5;}
-    void  AndreevDenis::NextKMN(){kmn = Choice((kmn + 1) % 3);}
+    void  AndreevDenis::NextTaktick(){tactick = (tactick + 1) % 8;}
+    void  AndreevDenis::NextKMN(){kmn = Choice((kmn + 2) % 3);}
 
     Choice  AndreevDenis::MakeChoice(){return kmn;}
-    void  AndreevDenis::setResult(Choice enemy_choice){
+    void  AndreevDenis::SetResult(Choice enemy_choice){
         if(c >= rayondDoSmen || lose >= wins){
             NextTaktick();
             lose = 0;
@@ -83,7 +83,13 @@
             } 
         }  else if(tactick == 4){
             NextKMN();
-        }               
+        }   else if(tactick == 5){
+            kmn = ROCK;
+        }   else if(tactick == 6){
+            kmn = PAPER;
+        }   else if(tactick == 7){
+            kmn = SCISSORS;
+        }                                                   
     }
 
     void  AndreevDenis::StartBattle(int win_count) {
