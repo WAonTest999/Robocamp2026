@@ -11,7 +11,7 @@
 
     Choice  AndreevDenis::MakeChoice(){return kmn;}
     void  AndreevDenis::SetResult(Choice enemy_choice){
-        if(c >= rayondDoSmen && lose >= wins){
+        if(c >= rayondDoSmen || lose >= wins){
             NextTaktick();
             lose = 0;
             wins = 0;
